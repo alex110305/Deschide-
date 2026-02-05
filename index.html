@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be my Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffeef2;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            z-index: 10;
+        }
+        h1 {
+            color: #d63031;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+        .buttons {
+            display: flex;
+            flex-direction: column; /* Le punem unul sub altul pentru noul buton */
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        .row-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        #btnYes, #btnYesExtra {
+            background-color: #2ecc71;
+            color: white;
+        }
+        #btnNo {
+            background-color: #e74c3c;
+            color: white;
+        }
+        #extraContent {
+            display: none; /* Ascuns la început */
+            margin-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainCard">
+        <h1 id="question">Will you be my Valentine? ❤️</h1>
+        
+        <div class="buttons">
+            <div class="row-buttons" id="initialButtons">
+                <button id="btnYes" onclick="celebrate()">DA</button>
+                <button id="btnNo" onclick="tryAgain()">NU</button>
+            </div>
+
+            <div id="extraContent">
+                <h2 style="color: #e74c3c;">Mai încearcă! 😉</h2>
+                <button id="btnYesExtra" onclick="celebrate()">DA</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function tryAgain() {
+            // Ascundem butoanele inițiale și arătăm mesajul de "Mai încearcă"
+            document.getElementById('initialButtons').style.display = 'none';
+            document.getElementById('extraContent').style.display = 'block';
+            document.getElementById('question').innerText = "Ups... ai greșit butonul? 😂";
+        }
+
+        function celebrate() {
+            document.body.innerHTML = `
+                <div style="text-align:center;">
+                    <h1 style="color: #d63031; font-size: 3rem;">YAAAY! ❤️</h1>
+                    <p style="font-size: 1.5rem; color: #d63031;">Știam eu că vei spune DA! 😍</p>
+                    <p style="font-size: 1.2rem; color: #d63031;">Ne vedem pe 14 Februarie!</p>
+                </div>
+            `;
+            // Ploaie de inimi
+            setInterval(createHeart, 200);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+            heart.style.animation = 'fall 3s linear forwards';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fall {
+                to { transform: translateY(110vh); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
